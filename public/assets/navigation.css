@@ -1,0 +1,268 @@
+/* Keep photographs, navigation and page backgrounds fully opaque through
+   navigation. A short movement cues the new section without delaying input. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pane, .rooms-hero > .wrap, .amenities-intro, .about-intro,
+  .kornerstone-heading-copy, .room-detail > .spread,
+  .portal > section > :is(.page-heading, .overview-heading, h1, .guest-welcome),
+  .checkout > .panel > :is(h2, form), .receipt > .panel {
+    animation: page-lift 225ms var(--settle);
+  }
+  @keyframes page-lift { from { transform: translateY(6px) } }
+  .checkout .steps [aria-current] b { animation: step-in 240ms var(--settle) }
+  @keyframes step-in { from { transform: scale(.91) } }
+
+  #sign-in:modal, #confirmation:modal {
+    transition: transform 190ms var(--settle), opacity 150ms;
+  }
+  #sign-in::backdrop, #confirmation::backdrop { transition: opacity 160ms }
+  @starting-style {
+    #sign-in:modal, #confirmation:modal { opacity: .9; transform: translateY(7px) }
+    #sign-in::backdrop, #confirmation::backdrop { opacity: .65 }
+  }
+  #sign-in.leaving { opacity: 0; transform: translateY(6px) }
+  #sign-in.leaving::backdrop { opacity: 0 }
+}
+
+
+html:has(#sign-in[open]) {
+  overflow: hidden;
+}
+#sign-in {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  margin: auto;
+  padding: 0;
+  width: min(445px, 92vw);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  color: var(--navy);
+  background: var(--surface);
+  box-shadow: 0 26px 90px #05192d52;
+}
+#sign-in::backdrop {
+  background: #081a30a1;
+  backdrop-filter: blur(3px);
+}
+#sign-in .auth {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  backdrop-filter: none;
+}
+#sign-in .dismiss {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--navy);
+}
+#sign-in .dismiss:hover {
+  background: #14283f0d;
+}
+#sign-in .brand {
+  margin-bottom: 18px;
+}
+#sign-in h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+#sign-in .notice {
+  margin-bottom: 12px;
+}
+#sign-in .auth {
+  padding: clamp(28px, 5vw, 42px) clamp(20px, 5vw, 36px) 24px;
+}
+
+#sign-in .signup-dialog h1 {
+  font-size: clamp(26px, 5.5vw, 32px);
+}
+.signup-dialog > p {
+  font-size: 14px;
+}
+.google-signin,
+button.google-signin:enabled:not(.plain, .choice) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 10px 14px;
+  border: 1px solid #747775;
+  border-radius: 24px;
+  background: #fff;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.google-signin img {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.google-signin:is(:hover, :focus-visible) {
+  background: #f7f8f9;
+  color: #1f1f1f;
+}
+button.google-signin:disabled {
+  border-color: var(--line);
+  background: var(--cream);
+  color: var(--muted);
+}
+.signup-provider-note {
+  display: block;
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 12px;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--line);
+}
+.signup-dialog .signup-form {
+  gap: 10px;
+}
+.signup-dialog .signup-form > label {
+  margin-bottom: -4px;
+}
+.signup-dialog .signup-form > input {
+  min-height: 49px;
+}
+.signup-dialog .signup-primary {
+  min-height: 46px;
+  margin-top: 4px;
+  border-radius: 10px;
+}
+.signup-dialog .signup-footer {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+}
+.signup-footer a,
+.signup-dialog .signup-change {
+  color: var(--gold-ink);
+  font-weight: 650;
+}
+.signup-footer a:hover,
+.signup-dialog .signup-change:hover {
+  color: var(--navy-soft);
+}
+.signup-dialog .signup-verified {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #20654d;
+  overflow-wrap: anywhere;
+}
+.signup-dialog .signup-change {
+  min-height: 44px;
+  font-size: 14px;
+}
+.signup-email {
+  overflow-wrap: anywhere;
+}
+.signup-actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+.signup-actions .plain {
+  min-height: 44px;
+  color: var(--gold-ink);
+  font-size: 14px;
+}
+.signup-actions .plain:hover {
+  color: var(--navy-soft);
+}
+.signup-actions .resend:disabled {
+  background: none;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.otp-entry {
+  position: relative;
+}
+.otp-cells {
+  display: none;
+}
+.enhanced .otp-cells {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(6px, 2vw, 14px);
+}
+.otp-entry.enhanced input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-size: 16px;
+}
+.otp-cells span {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  font-size: 22px;
+  font-weight: 600;
+}
+.otp-entry:focus-within .active {
+  border-color: var(--gold-ink);
+  box-shadow: 0 0 0 2px var(--pale);
+}
+@media (max-width: 420px) {
+  #sign-in .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  #sign-in .brand img {
+    width: 36px;
+  }
+  #sign-in .brand small {
+    font-size: 7px;
+  }
+  #sign-in .auth {
+    padding-top: 38px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #sign-in {
+    background: white;
+  }
+  #sign-in::backdrop {
+    background: #13273bec;
+    backdrop-filter: none;
+  }
+}

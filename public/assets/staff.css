@@ -1,0 +1,428 @@
+/* Staff workspace */
+.staff { font-size: 14px }
+.staff :is(h2, h3) {
+  margin: 0;
+  color: var(--navy);
+  font: 650 18px/1.35 Inter, sans-serif;
+  letter-spacing: -.025em;
+}
+.staff h3 { font-size: 16px }
+.staff p { margin: 0 }
+.staff :is(h2, h3) svg {
+  color: var(--gold-ink);
+  margin-right: 8px;
+  vertical-align: -4px;
+}
+.staff .pad { padding: var(--space) }
+.staff .page-heading { margin: 3px 0 2px }
+.staff .page-heading h1 + * { margin-top: 7px }
+.staff .page-heading a + h1 { margin-top: 5px }
+.staff .page-heading > div:has(h1) { flex: 1 1 360px }
+.staff .page-heading a:not(.btn),
+.staff .quick-links a,
+.staff .spread > a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.staff a:hover { text-decoration: none }
+.staff section a:not(.btn):hover { color: var(--navy) }
+.staff section a svg, .staff .btn svg, .staff button svg { width: 17px; height: 17px }
+.staff .btn, .staff button { font-size: 14px }
+.staff .btn.light, .staff button.light {
+  background: #fffefa;
+  border-color: #d7ccbb;
+  box-shadow: none;
+}
+.staff .light:is(:hover, :focus-visible) {
+  background: var(--pale);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.staff .quick-links { gap: 8px }
+.staff .quick-links a {
+  padding: 8px 13px;
+  background: var(--surface);
+  color: var(--navy-soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.staff .quick-links svg { color: var(--gold-ink) }
+.staff .quick-links a:hover { border-color: var(--gold); background: var(--pale) }
+
+/* Filters, form fields and confirmation actions */
+.staff .filters { display: grid; grid-template-columns: 1fr auto; gap: 14px }
+.staff .booking-filters { grid-template-columns: minmax(200px, 1.5fr) 1fr 1fr auto }
+.staff .booking-filters:has(.check) { grid-template-columns: minmax(195px, 1.5fr) 1fr 1fr auto auto }
+.staff .filters:has([name="from"]) { grid-template-columns: 1fr 1fr auto }
+.staff .filters label:not(.check) { min-width: 0 }
+.staff :is(input:not([type="checkbox"]), button.choice, select) {
+  height: 44px;
+  min-height: 44px;
+}
+.staff label > button.choice { margin-top: 6px }
+.staff .filters .check { padding: 0; min-height: 44px; font-weight: 550 }
+.staff .filters .btn { align-self: end }
+.staff label { font-size: 13px; font-weight: 600 }
+.staff label :is(input, textarea, select, button.choice) { font-size: 14px; font-weight: 400 }
+.staff input[readonly] { background: var(--surface-muted); color: var(--muted) }
+.staff textarea { resize: vertical; min-height: 86px }
+.staff form.stack { gap: 15px }
+.staff form.stack > button:not(.choice) { justify-self: start }
+.staff .contact-fields { display: grid; gap: 15px; grid-template-columns: 1fr .9fr 1.2fr }
+.staff .summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+  align-items: start;
+  gap: var(--space);
+  margin: 0 0 18px;
+}
+.staff .stay-overview { display: grid; gap: 12px }
+.staff .stay-overview h3 { font-size: 21px }
+.staff .stay-overview .pair { border-top: 1px solid var(--line); padding-top: 14px; line-height: 1.9 }
+.staff .stay-costs { background: var(--cream); border-radius: 10px; padding: 4px 16px }
+.staff .stay-costs .total { margin: 0 }
+.staff .verification-amount { font-size: 21px; color: var(--gold-ink) }
+.staff #policies { border-top: 1px solid var(--line); padding-top: 18px }
+.staff #hotel textarea[name="address"] { min-height: 44px; height: 66px }
+.staff summary { display: flex; gap: 9px; align-items: center; min-height: 44px }
+.staff summary::-webkit-details-marker { display: none }
+.staff summary svg:last-child { margin-left: auto; width: 17px }
+.staff details[open] > summary svg:last-child { transform: rotate(180deg) }
+.staff summary:hover { color: var(--navy) }
+.staff details form { padding-top: 10px }
+.staff .record-heading { display: flex; align-items: center; gap: 9px }
+.staff .record-heading > span {
+  font-size: 12px;
+  border-radius: 20px;
+  background: var(--pale);
+  color: var(--gold-ink);
+  padding: 4px 9px;
+  letter-spacing: normal;
+}
+.staff .empty { background: var(--surface); border-radius: var(--radius); border: 1px dashed #cfc3b1; padding: 32px 16px }
+.staff .empty svg { color: var(--gold-ink) }
+
+/* Records and financial values */
+.staff table { font-size: 13.5px; font-variant-numeric: tabular-nums }
+.staff :is(td, th) { padding: 13px clamp(10px, 1.15vw, 18px) }
+.staff th { font-size: 12.5px; color: #435168; background: var(--surface-muted) }
+.staff tbody tr:last-child > * { border-bottom: 0 }
+.staff tbody tr:focus-within { background: #f8f6f1 }
+.staff .records td { white-space: normal; overflow-wrap: anywhere }
+.staff .records td[data-label="Amount"] { white-space: nowrap }
+.staff .records td[data-label="Stay"] { min-width: 109px }
+.staff .records td:first-child a { font-weight: 650 }
+.staff .guest-link { display: inline-flex; align-items: center; gap: 9px }
+.staff .guest-link > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pale);
+  width: 32px;
+  height: 32px;
+}
+.staff .record-actions a { display: block; width: fit-content; padding: 3px 0 }
+.staff .record-actions a:first-child { font-weight: 650; color: var(--navy) }
+.staff .record-actions a:hover { color: var(--gold-ink); background: var(--pale); border-radius: 4px }
+.staff .badge { font-size: 12px; padding: 4px 9px; border-radius: 20px; gap: 6px }
+.staff .badge::before { width: 6px; height: 6px }
+.staff .badge:is(.private, .archived, .inactive, .refunded, .checked-out) { color: #455467; background: #eceff3 }
+.staff .badge:is(.public, .active, .checked-in) { color: #146849; background: #e6f6ed }
+.staff .badge:is(.banned, .deleted) { color: #a42626; background: #fce7e7 }
+.staff .account-filters { grid-template-columns: minmax(175px, 1.5fr) 1fr 1fr auto }
+.staff .account-until { display: block; margin-top: 4px }
+.staff .account-overview { justify-content: flex-start; gap: 18px clamp(24px, 6vw, 90px) }
+.staff .account-overview > div { display: grid; justify-items: start; gap: 4px }
+.staff .account-actions { align-items: stretch }
+@container (max-width: 590px) {
+  .staff .account-actions { grid-template-columns: 1fr }
+  .staff .account-filters { grid-template-columns: 1fr 1fr }
+  .staff .account-filters :is(label:first-of-type, .btn) { grid-column: 1 / -1 }
+}
+.staff .report-section { gap: 10px; margin-top: 4px }
+.staff .report-section p { margin-top: -5px; font-size: 13px }
+.staff .report-table tr > :last-child { text-align: right; font-weight: 650 }
+
+/* Overview */
+.staff .metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.staff [data-filter-results] .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.staff .metrics > div { padding: 16px; gap: 12px }
+.staff .metrics b { color: var(--navy); font-size: clamp(20px, 2cqi, 25px); line-height: 1.3; margin-top: 3px }
+.staff .metrics small { font-weight: 500 }
+.staff .metrics svg {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  color: var(--gold-ink);
+  background: var(--pale);
+  border-radius: 12px;
+}
+.staff .metrics > div:nth-child(2n) svg { color: var(--navy-soft); background: #e9eef3 }
+.staff .metrics > div:last-child { background: var(--navy); border-color: var(--navy) }
+.staff .metrics > div:last-child :is(small, b) { color: var(--on-navy) }
+.staff .metrics > div:last-child svg { background: #ffffff17; color: var(--gold-light) }
+
+/* Dining */
+.staff .destination {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gold-ink);
+  background: var(--pale);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.staff .order-ticket > p { margin: 5px 0 15px; font-size: 13px }
+.staff .order-ticket :is(p, .destination) svg, .staff .reviewed-orders p svg { width: 16px; height: 16px }
+.staff .order-review {
+  display: grid;
+  grid-template-columns: 1.45fr minmax(300px, 1fr);
+  align-items: start;
+  gap: var(--space);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.staff .order-review form { background: var(--cream); padding: 14px; border-radius: 10px }
+.staff .order-review button { flex: auto }
+.staff .kornerstone-items li { padding: 11px 0 }
+.staff .kornerstone-items small { display: block }
+.staff .kornerstone-items li > :last-child { flex: none }
+.staff .dining-estimate { color: var(--navy); text-align: right; margin: 12px 0 0; max-width: none }
+.staff .reviewed-orders details + details { border-top: 1px solid var(--line) }
+.staff .reviewed-orders summary {
+  display: grid;
+  grid-template-columns: 2fr 1.25fr 1fr 106px 20px;
+  color: var(--navy);
+  padding: 15px var(--space);
+}
+.staff .reviewed-orders summary:hover { color: var(--gold-ink) }
+.staff .reviewed-orders details > div { padding: 0 var(--space) var(--space) }
+
+/* Rooms and calendar */
+.staff .category-list { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start }
+.staff .category-list article { padding: 10px 10px 0 }
+.staff .category-list .cover { border-radius: 9px; height: clamp(115px, 14cqi, 175px) }
+.staff .category-list :is(h3, article > div, details) { margin-inline: 6px }
+.staff .category-list h3 { font-size: 17px }
+.staff .category-list a:hover h3 { color: var(--gold-ink) }
+.staff .category-list article > div { margin-block: 9px 13px; color: var(--muted); font-size: 13px }
+.staff .category-list b { font-size: 16px; color: var(--navy) }
+.staff .category-list details { border-top: 1px solid var(--line); font-size: 13px }
+.staff .category-list form { gap: 8px; padding: 8px 0 14px }
+.staff .category-list form button { justify-self: stretch }
+.staff .category-list form + form { border-top: 1px solid var(--line); padding-top: 14px }
+.staff .calendar-key { gap: 7px }
+.staff .calendar { max-height: min(62dvh, 640px) }
+.staff .calendar table { border-collapse: separate; border-spacing: 0 }
+.staff .calendar :is(th, td) { text-align: center; padding: 10px 8px; border-right: 1px solid var(--line) }
+.staff .calendar th:first-child { z-index: 1; white-space: normal; overflow-wrap: anywhere }
+.staff .calendar thead th { position: sticky; top: 0; z-index: 2 }
+.staff .calendar thead th:first-child { z-index: 3 }
+.staff .calendar tbody th .badge { display: flex; margin: 4px auto 0; padding-inline: 5px }
+.staff .calendar th[aria-current] { background: var(--navy) }
+.staff .calendar th[aria-current] a { color: var(--on-navy) }
+.staff .calendar .today-cell { background: #f9f2e4 }
+.staff .calendar [data-view="week"] { table-layout: fixed; min-width: 820px }
+.staff .calendar [data-view="week"] thead th:first-child { width: 78px }
+.staff .calendar [data-view="month"] th[scope="col"] { min-width: 144px }
+.staff .calendar td:has(.calendar-stay) { padding: 5px }
+.staff .calendar .calendar-stay {
+  --accent: #ae6a12;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  contain: inline-size;
+  max-width: 320px;
+  margin-inline: auto;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border-inline-start: 3px solid var(--accent);
+  color: var(--navy);
+  background: color-mix(in srgb, var(--accent) 8%, white);
+  text-align: left;
+  line-height: 1.3;
+  transition: background-color 160ms, box-shadow 160ms;
+}
+.staff .calendar-stay[data-status="confirmed"] { --accent: #3165a5 }
+.staff .calendar-stay[data-status="checked-in"] { --accent: #197553 }
+.staff .calendar-stay[data-status="checked-out"] { --accent: #596879 }
+.staff .calendar-stay strong {
+  font-size: 13px;
+  font-weight: 650;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.staff .calendar .calendar-stay .badge { padding: 0; background: transparent }
+.staff .calendar-stay:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent) 14%, white);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.calendar-event {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: 6px 16px;
+}
+.calendar-event:last-child { border-bottom: 0 }
+.calendar-event > :is(b, a) {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  column-gap: 7px;
+}
+.calendar-event > :is(b, a) > :first-child { text-align: right }
+.calendar-event > .badge { justify-self: end }
+@container (max-width: 670px) {
+  .calendar-event { grid-template-columns: minmax(0, 1fr) 112px }
+  .calendar-event > .badge { grid-area: 1 / 2 / 3 / 3 }
+}
+@container (max-width: 430px) {
+  .calendar-event { grid-template-columns: minmax(0, 1fr) }
+  .calendar-event > .badge { grid-area: auto; justify-self: center }
+}
+
+/* Adapt to the available content width as the sidebar opens and closes. */
+@container (max-width: 980px) {
+  .staff .calendar :is(th, td) { padding-inline: 5px }
+  .staff .calendar .badge { padding-inline: 7px }
+  .staff .metrics > div { padding: 13px; gap: 9px }
+  .staff .metrics svg { width: 34px; height: 34px; padding: 8px }
+  .staff .metrics small { font-size: 12px }
+  .staff .booking-filters:has(.check) { grid-template-columns: 1fr 1fr auto }
+  .staff .booking-filters:has(.check) label:first-of-type { grid-column: span 2 }
+  .staff .booking-filters .check { grid-column: 3; grid-row: 1 }
+  .staff .records :is(th, td) { padding-inline: 9px }
+}
+@container (820px <= width <= 980px) {
+  .staff .calendar [data-view="week"] .calendar-stay { padding-inline: 5px }
+  .staff .calendar [data-view="week"] td > .badge { font-size: 11px; padding-inline: 4px }
+}
+@container (width < 820px) {
+  .staff .calendar [data-view="week"] { min-width: 1086px }
+}
+@container (max-width: 840px) {
+  .staff .metrics > div { display: grid; align-content: start; gap: 6px }
+  .staff .contact-fields { grid-template-columns: 1fr 1fr }
+  .staff .contact-fields label:last-child { grid-column: 1 / -1 }
+  .staff .category-list { gap: 10px }
+  .staff .order-review { grid-template-columns: 1.2fr minmax(300px, 1fr) }
+  .staff .calendar-tools { gap: 10px }
+  .staff .calendar-tools .inline { gap: 6px }
+  .staff .calendar-tools .btn { padding-inline: 10px }
+}
+@container (max-width: 790px) {
+  .staff .records {
+    box-shadow: none;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .staff .records thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .staff .records table { display: block }
+  .staff .records tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+    gap: 12px;
+  }
+  .staff .records tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 7px 14px;
+    align-content: start;
+  }
+  .staff .records td {
+    display: block;
+    border-bottom: none;
+    padding: 6px 0 6px 40%;
+    position: relative;
+    text-align: right;
+    white-space: normal;
+    min-height: 32px;
+  }
+  .staff .records td::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 39%;
+    text-align: left;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .staff .records td:first-child { font-weight: 650; border-bottom: 1px solid var(--line); margin-bottom: 4px }
+  .staff .records td.record-actions { border-top: 1px solid var(--line); padding: 0; margin-top: 4px }
+  .staff .record-actions::before { display: none }
+  .staff .record-actions a { display: inline-block; padding: 11px 8px }
+  .staff .guest-link > span { display: none }
+  .staff .summary, .staff .order-review { grid-template-columns: minmax(0, 1fr) }
+  .staff .reviewed-orders summary { grid-template-columns: 1fr auto 20px }
+  .staff .reviewed-orders summary small { grid-column: 1 }
+  .staff .reviewed-orders summary .badge { grid-column: 2; grid-row: 1 }
+  .staff .reviewed-orders summary svg { grid-column: 3; grid-row: 1 }
+}
+@container (max-width: 690px) {
+  .staff .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px }
+  .staff [data-filter-results] .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .staff .metrics > div:last-child:nth-child(odd) { grid-column: 1/-1 }
+  .staff .category-list { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)) }
+  .staff .category-list .cover { height: 160px }
+  .staff .booking-filters, .staff .booking-filters:has(.check) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .staff .booking-filters label:first-of-type { grid-column: 1 / -1 }
+  .staff .booking-filters .check { grid-column: 1; grid-row: auto }
+  .staff .booking-filters:not(:has(.check)) .btn { grid-column: 1 / -1 }
+  .staff .calendar-controls { width: 100%; grid-template-columns: 1.45fr 1fr auto }
+  .staff .calendar-tools [data-filter-links] { display: grid; grid-template-columns: 1.25fr 1fr 1fr; width: 100% }
+}
+@container (max-width: 525px) {
+  .staff .filters, .staff .filters:has([name="from"]), .staff .contact-fields { grid-template-columns: 1fr }
+  .staff .filters { gap: 10px; padding: 13px }
+  .staff .booking-filters:has(.check) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .staff .page-heading > :is(.btn, .inline) { width: 100% }
+  .staff .page-heading .inline { gap: 6px }
+  .staff .page-heading .inline .btn { flex: auto; padding-inline: 9px }
+  .staff .quick-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .staff .quick-links a { padding: 8px; font-size: 12px }
+  .staff .quick-links a:last-child:nth-child(odd) { grid-column: 1 / -1 }
+  .staff .reviewed-orders summary { grid-template-columns: 1fr 20px; gap: 4px }
+  .staff .reviewed-orders summary svg { grid-column: 2; grid-row: 1 }
+  .staff .reviewed-orders summary .badge { grid-column: 1; grid-row: auto }
+  .staff form.stack > button:not(.choice) { justify-self: stretch }
+  .staff .calendar-controls { grid-template-columns: 1fr auto }
+  .staff .calendar-controls .date-trigger,
+  .staff .calendar-controls input[type="date"] { grid-column: 1 / -1 }
+  .staff .calendar-tools .btn { font-size: 13px; gap: 3px; padding-inline: 5px }
+  .staff .calendar-tools .btn svg { width: 14px }
+}
+@container (max-width: 425px) {
+  .staff .booking-filters:has(.check) { grid-template-columns: minmax(0, 1fr) auto }
+  .staff .booking-filters:has(.check) label:not(.check) { grid-column: 1 / -1 }
+  .staff .booking-filters .check { font-size: 12px }
+  .staff .filters .btn { padding-inline: 9px }
+  .staff .metrics > div { padding: 12px }
+  .staff .records td { padding-left: 36% }
+  .staff .records td::before { width: 35% }
+  .staff .report-table td { padding-left: 48% }
+  .staff .report-table td::before { width: 47% }
+}

@@ -1,0 +1,81 @@
+/* One stay form for live previews and explicit room searches. */
+.search.stay-search {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 44px auto;
+  gap: 5px;
+  padding: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 4px 10px #142f3b08, 0 14px 36px #142f3b12;
+}
+.search.stay-search .picker {
+  min-height: 62px;
+  padding: 8px clamp(8px, .95vw, 16px);
+  gap: 10px;
+  border-radius: 9px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+.search .picker + .picker::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  height: 62%;
+  border-left: 1px solid var(--line);
+}
+.search.stay-search .picker > svg:first-child {
+  width: 21px;
+  height: 21px;
+  color: var(--gold-ink);
+}
+.search.stay-search .picker :is(strong, button.choice) {
+  color: var(--navy-deep);
+  font-size: 15px;
+}
+.stay-reset {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: var(--gold-ink);
+  border-radius: 9px;
+  transition: background-color 180ms;
+}
+.stay-reset:is(:hover, :focus-visible) { background: var(--pale) }
+.search.stay-search button.stay-submit:enabled {
+  min-height: 58px;
+  padding-inline: clamp(16px, 2vw, 30px);
+  margin-left: 4px;
+  color: var(--on-navy);
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 10px;
+}
+.search.stay-search button.stay-submit:enabled:hover { background: var(--navy-soft) }
+.stay-submit svg { color: var(--gold-light); width: 18px }
+@media (max-width: 1150px) {
+  .search.stay-search .picker { gap: 7px; padding-inline: 8px }
+  .search.stay-search .picker :is(strong, button.choice) { font-size: 14px }
+}
+@media (max-width: 990px) {
+  .search.stay-search { grid-template-columns: repeat(4, minmax(0, 1fr)) 44px }
+  .search.stay-search button.stay-submit:enabled { grid-column: 1 / -1; margin: 0; min-height: 48px }
+}
+@media (max-width: 740px) {
+  .search.stay-search { gap: 8px; padding: 10px }
+  .search.stay-search .picker { grid-column: span 1; background: var(--cream); gap: 6px; min-height: 58px }
+  .search.stay-search { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .search .picker + .picker::before { content: none }
+  .stay-reset { grid-area: 3 / 1; width: 48px; height: 48px; border: 1px solid var(--line) }
+  .search.stay-search button.stay-submit:enabled { grid-area: 3 / 1 / 4 / -1; margin-left: 56px }
+}
+@media (max-width: 420px), (min-width: 741px) and (max-width: 790px) {
+  .search.stay-search .picker > svg:first-child { display: none }
+}
+@media (max-width: 350px) {
+  .search.stay-search .picker :is(strong, button.choice) { font-size: 13px }
+  .search.stay-search .picker > svg:last-child { display: none }
+}

@@ -1,0 +1,353 @@
+.portal {
+  --radius: 14px;
+  --space: clamp(14px, 1.55vw, 22px);
+  width: min(94%, 1440px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  gap: clamp(18px, 2vw, 32px);
+  padding: 22px 0 44px;
+  align-items: start;
+}
+.portal > section {
+  container-type: inline-size;
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.portal h1 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 0;
+}
+.portal-account,
+.portal-account a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+.portal-account {
+  gap: 18px;
+}
+.portal-account .hotel-website {
+  min-height: 44px;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.portal-account .hotel-website:hover {
+  background: var(--gold-light);
+  color: var(--navy);
+}
+.portal-account .hotel-website:focus-visible {
+  outline: 2px solid #fff0d3;
+  outline-offset: 3px;
+}
+.portal-account .hotel-website svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+@media (max-width: 740px) {
+  .top:has(.portal-account) > .brand {
+    flex: 0 1 auto;
+  }
+  .top:has(.portal-account) > .brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .portal-account .hotel-website {
+    padding-inline: 10px;
+  }
+  .hotel-website-prefix,
+  .hotel-website [data-lucide="arrow-right"] {
+    display: none;
+  }
+}
+.portal-account strong {
+  background: var(--pale);
+  color: var(--navy);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.portal-account b {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  background: #bc4837;
+  color: white;
+  padding: 0 5px;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.portal h3 {
+  margin: 0;
+  font-size: 21px;
+}
+.portal a:not(.btn) {
+  color: var(--gold-ink);
+  font-weight: 550;
+}
+.portal a:hover { color: var(--navy-soft) }
+
+/* Both workspaces use a persistent rail on desktop and an inline menu on mobile. */
+.portal .side {
+  position: sticky;
+  top: var(--sticky-top);
+  padding: 10px;
+  max-height: calc(100dvh - var(--sticky-top) - 14px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff45 transparent;
+  color: #f2f4f3;
+  background: linear-gradient(152deg, var(--navy), var(--navy-deep) 88%);
+  border: 1px solid var(--navy-deep);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px #0c202b14;
+}
+.portal .side > button, .portal .side a, .portal .side form button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 43px;
+  justify-content: start;
+  padding: 9px 11px;
+  gap: 11px;
+  border-radius: 8px;
+  color: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.portal .side > button {
+  color: var(--gold-light);
+  border-bottom: 1px solid #ffffff24;
+  border-radius: 0;
+  font-weight: 600;
+  gap: 8px;
+}
+.portal .side [hidden] { display: none }
+.portal .side > button svg:last-child {
+  margin-left: auto;
+  transform: rotate(180deg);
+  transition: transform 220ms var(--settle);
+}
+.portal .side.collapsed > button svg:last-child { transform: none }
+.portal #side-links { display: grid; gap: 3px; padding-top: 7px }
+.portal #side-links small {
+  padding: 12px 11px 5px;
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #adc1c9;
+}
+.portal .side svg { width: 18px; height: 18px }
+.portal .side a:is(:hover, :focus-visible),
+.portal .side button:is(:hover, :focus-visible) {
+  text-decoration: none;
+  color: var(--on-navy);
+  background: #ffffff13;
+  box-shadow: none;
+}
+.portal .side a:is(.active, .active:hover) {
+  color: var(--navy-deep);
+  background: var(--gold-light);
+  box-shadow: none;
+}
+.portal .side a::before { content: none }
+.portal .side form { border-top: 1px solid #ffffff24; margin-top: 10px; padding-top: 8px }
+.portal .side a b {
+  margin-left: auto;
+  border-radius: 12px;
+  font-size: 12px;
+  padding: 0 7px;
+  color: var(--navy-deep);
+  background: var(--on-navy);
+}
+@media (min-width: 1051px) {
+  .portal:has(.side.collapsed) { grid-template-columns: 70px minmax(0, 1fr) }
+  .portal .side > button svg:last-child { display: none }
+  .portal .side.collapsed :is(a, button) { justify-content: center; padding-inline: 0 }
+  .portal .side.collapsed :is(span, small, b) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .portal:has(.side.toggled) { transition: grid-template-columns 220ms var(--settle) }
+}
+@media (min-width: 1051px) and (max-height: 810px) {
+  .portal .side { padding-block: 6px; overflow-x: hidden }
+  .portal .side :is(a, button) { min-height: 37px; padding-block: 6px }
+  .portal #side-links { gap: 2px; padding-top: 2px }
+  .portal #side-links small { padding-block: 7px 3px }
+  .portal .side form { margin-top: 5px; padding-top: 5px }
+}
+@media (max-width: 1050px) {
+  .portal { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 12px }
+  .portal .side { position: static; max-height: none; padding: 4px 9px }
+  .portal .side.collapsed > button { border: 0 }
+  .portal .side.collapsed #side-links, .portal #side-links small { display: none }
+  .portal #side-links {
+    grid-template-columns: repeat(auto-fit, minmax(min(164px, 100%), 1fr));
+    padding: 7px 0;
+  }
+  .portal .side form { border: 0; padding: 0; margin: 0 }
+}
+@media (max-width: 740px) {
+  .portal #side-links { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .portal .side a, .portal .side form button {
+    font-size: 13px;
+    gap: 6px;
+    padding: 7px;
+    white-space: normal;
+  }
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.metrics > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+}
+.metrics svg {
+  width: 30px;
+  height: 30px;
+  color: var(--gold-ink);
+}
+.metrics b {
+  display: block;
+  font-size: 20px;
+}
+.table {
+  overflow: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+td,
+th {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th {
+  font-weight: 600;
+  color: #3a4a5d;
+  background: var(--surface-muted);
+}
+tr:hover {
+  background: var(--cream);
+}
+.portal .panel {
+  overflow-wrap: anywhere;
+}
+/* Guest account */
+.portal:not(.staff) > section > form.stack {
+  max-width: 740px;
+  padding: clamp(18px, 3vw, 32px);
+  gap: 18px;
+}
+.portal:not(.staff) form.stack button:not(.choice) { justify-self: start }
+.guest-welcome {
+  background: linear-gradient(110deg, var(--navy-deep), var(--navy) 57%, #12344280),
+    var(--navy) url(images/hotel-rooftop.webp) right 60% / cover;
+  border-radius: var(--radius);
+  padding: clamp(22px, 3vw, 40px);
+  color: var(--on-navy);
+}
+.guest-welcome p { color: var(--gold-light); margin: 9px 0 0 }
+.portal:not(.staff) .metrics svg {
+  color: var(--gold-ink);
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 10px;
+  background: var(--pale);
+}
+.portal:not(.staff) .metrics { margin: 0 0 6px }
+.portal:not(.staff) .empty { padding: 24px; background: var(--surface); border-radius: 12px }
+.portal:not(.staff) .empty + .btn { margin-bottom: 15px }
+.portal:not(.staff) .panel > .spread { margin-bottom: 12px }
+@container (max-width: 880px) {
+  .portal:not(.staff) .records { background: none; border: 0; overflow: visible; box-shadow: none }
+  .portal:not(.staff) .records thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .portal:not(.staff) .records table { display: block }
+  .portal:not(.staff) .records tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 12px;
+  }
+  .portal:not(.staff) .records tr {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 8px 16px;
+  }
+  .portal:not(.staff) .records td {
+    display: block;
+    padding: 9px 0 9px 42%;
+    position: relative;
+    white-space: normal;
+    text-align: right;
+    min-height: 38px;
+  }
+  .portal:not(.staff) .records td::before {
+    content: attr(data-label);
+    text-align: left;
+    position: absolute;
+    left: 0;
+    width: 40%;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .portal:not(.staff) .records td:last-child { border: 0 }
+}
+@media (max-width: 650px) {
+  .portal {
+    width: 91%;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .portal:not(.staff) .metrics > div { display: grid; gap: 5px }
+  .portal:not(.staff) .metrics > div:last-child { display: flex; gap: 10px }
+  .metrics > div {
+    padding: 14px;
+    gap: 9px;
+  }
+  .metrics b {
+    font-size: 15px;
+  }
+  .metrics svg {
+    width: 19px;
+  }
+  .portal .thumb {
+    float: none;
+    width: 100%;
+    margin: 0 0 10px;
+  }
+}
