@@ -1,0 +1,1 @@
+last|i:1797394176;csrf|s:64:"53c255556c85f0123e5dc7c8cac500c28b5e1170a173f1a5429a1fb27d5bdbcb";password_recovery|a:6:{s:5:"email";s:19:"unknown@example.org";s:7:"account";N;s:9:"code_hash";s:60:"$2y$12$pR8QtM9dWyqHEsTDwPBxs.5hmLJrMd4lMYkXpZDREX8RwP2ShzDG6";s:10:"expires_at";i:1797394775;s:9:"resend_at";i:1797394235;s:8:"attempts";i:1;}
